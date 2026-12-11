@@ -1,0 +1,1 @@
+{"steps": [{"record": "sha256:bd0eb256a7d85c34e3da725c1c6d75e9aa17480a0a37b92b63df19229f1987c1", "rule": "premise", "statement": "The voltage of battery_1 is at most 15 V."}, {"from": [1], "rule": "compute", "statement": "The voltage of battery_1 is at most 15.5 V."}]}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fel-wmfs"
+version = "0.1.0"
+description = "FEL (Formal English Language) and WMFS world models: checker, Lean 4 back end, and the auto-adopting gate"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Only `fel-gate propose` calls an LLM.
+gate = ["anthropic"]
+
+[project.scripts]
+fel = "fel:main"
+wmfs = "wmfs:main"
+fel-gate = "gate:main"
+fel-import-wordnet = "import_wordnet:main"
+wmfs-spec = "wmfs_spec:main"
+
+[tool.setuptools]
+package-dir = {"" = "tools"}
+py-modules = [
+  "fel", "fel_response", "felmath", "fel_lean", "fel_code",
+  "wmfs", "wmfs_view", "wmfs_spec", "wmfs_desk", "wmfs_fork", "wmfs_study",
+  "gate", "import_wordnet",
+]

@@ -1,0 +1,47 @@
+name: Verify World Model PR
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests (WMFS + FEL + Desk + PR verifier)
+        working-directory: tools
+        run: python3 -m unittest discover -p 'test_*.py'
+
+      - name: Verify OpenScience_WM (append-only history, FEL proofs, computed evidence)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/verify_pr.py OpenScience_WM --git-base origin/${{ github.base_ref }}
+          else
+            python3 tools/verify_pr.py OpenScience_WM
+          fi
+
+      - name: Check examples/battery and WMFS_WM
+        run: |
+          python3 tools/wmfs.py check examples/battery
+          python3 tools/wmfs.py check WMFS_WM
+
+      - name: Build static Problem Desk site
+        run: python3 tools/wmfs.py desk OpenScience_WM --html site/index.html
+
+      - name: Upload Problem Desk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: problem-desk-site
+          path: site/

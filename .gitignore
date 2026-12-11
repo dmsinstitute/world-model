@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+# Node
+node_modules/
+# Lean
+.lake/
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# Distribution artifacts
+build/
+dist/

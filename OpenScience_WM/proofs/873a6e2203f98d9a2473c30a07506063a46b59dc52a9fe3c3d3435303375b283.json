@@ -1,0 +1,1 @@
+{"steps": [{"record": "sha256:f3e3a5ca11be7917cc60c1d5552f9180949f4385926b4b8c5f5163316728ae16", "rule": "premise", "statement": "The surprisal_nats of fair_coin is the natural_log of 2."}, {"from": [1], "rule": "compute", "statement": "The surprisal_nats of fair_coin is greater than 0.693."}]}

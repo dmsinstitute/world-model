@@ -1,0 +1,12 @@
+{
+  "format": "0.2",
+  "name": "General World Model",
+  "owner": "fel-gwm",
+  "imports": [
+    {
+      "name": "wordnet-3.0",
+      "source": "WordNet 3.0 noun kinds and verb/adjective frames, via tools/import_wordnet.py",
+      "digest": "186b30e984915c1fd69ea16fc02f68bcb8654275c7643fbb9ae5da5ce2f10d8d"
+    }
+  ]
+}
