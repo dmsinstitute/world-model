@@ -20,6 +20,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+
+      - name: Use the same Lean toolchain outside the Lake project
+        run: echo "ELAN_TOOLCHAIN=$(cat lean/lean-toolchain)" >> "$GITHUB_ENV"
+
       - name: Run unit tests (WMFS + FEL + Desk + PR verifier)
         working-directory: tools
         run: python3 -m unittest discover -p 'test_*.py'
