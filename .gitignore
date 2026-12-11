@@ -23,3 +23,6 @@ node_modules/
 # Distribution artifacts
 build/
 dist/
+
+# Problem Desk export alongside the tracked desk snapshot
+/site/index.json

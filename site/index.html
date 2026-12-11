@@ -113,8 +113,8 @@ let activeDomain = "";
 
 document.getElementById("wm-title").textContent = `${desk.world_model} — Problem Desk`;
 document.getElementById("wm-meta").innerHTML = [
-  `<span class="pill">WMFS v${metrics.format || "0.2"}</span>`,
-  `<span class="pill">owner: ${metrics.owner}</span>`,
+  `<span class="pill">WMFS v${esc(metrics.format || "0.2")}</span>`,
+  `<span class="pill">owner: ${esc(metrics.owner)}</span>`,
   `<span class="pill">${desk.total_tasks} open tasks</span>`,
 ].join("");
 
